@@ -20,7 +20,7 @@ LEARNING_RATE = 0.001
 TRAIN_RATIO = 0.8
 SEED        = 42
 NUM_CLASSES = 36
-IMAGE_SIZE  = (64, 64)
+IMAGE_SIZE  = (128, 128)
 
 # --- Daten-Transform ---
 transform = transforms.Compose([
@@ -61,7 +61,6 @@ class SignCNN(nn.Module):
         super(SignCNN, self).__init__()
         self.conv1 = nn.Conv2d(1, 32, 3, padding=1)
         self.conv2 = nn.Conv2d(32, 64, 3, padding=1)
-        # nach zwei Pool-Schritten: IMAGE_SIZE/4
         pool_size = IMAGE_SIZE[0] // 4
         feature_dim = 64 * pool_size * pool_size
         self.fc1   = nn.Linear(feature_dim, 128)
@@ -73,7 +72,7 @@ class SignCNN(nn.Module):
         x = F.relu(self.conv2(x)) 
         x = F.max_pool2d(x, 2)
         x = torch.flatten(x, 1)
-        x = F.relu(self.fc1(x)) # !!
+        x = F.relu(self.fc1(x))
         return self.fc2(x)
 
 # --- Zusammenfassung ---
