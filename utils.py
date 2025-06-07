@@ -1,6 +1,4 @@
 import csv
-import dataset
-import torch
 from torch.utils.data import Subset
 import random
 
