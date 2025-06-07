@@ -7,12 +7,7 @@ import matplotlib.pyplot as plt
 import torch
 from torch.utils.data import Dataset
 from string import ascii_lowercase
-
-def read_csv(csv_file):
-    with open(csv_file, newline='') as f:
-        reader = csv.reader(f)
-        data = list(reader)
-    return data
+from utils import read_csv
 
 
 class SignLangDataset(Dataset):
