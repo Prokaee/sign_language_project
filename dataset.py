@@ -55,4 +55,3 @@ class SignLangDataset(Dataset):
         #    sample = self.transform(sample)
 
         return sample
-    
