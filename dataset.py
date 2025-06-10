@@ -13,19 +13,29 @@ from utils import read_csv
 class SignLangDataset(Dataset):
     """Sign language dataset"""
 
-    def __init__(self, csv_file, root_dir, class_index_map=None, transform=None):
+    def __init__(self, csv_file=None, root_dir=None, class_index_map=None, transform=None, preprocessed_data=None):
         """
         Args:
-            csv_file (string): Path to the csv file with annotations.
-            root_dir (string): Directory with all the images.
+            csv_file (string, optional): Path to the csv file with annotations.
+            root_dir (string, optional): Directory with all the images.
+            class_index_map (dict, optional): Optional class name to index map.
             transform (callable, optional): Optional transform to be applied on a sample.
+            preprocessed_data (list of dict, optional): Preprocessed data with keys 'image' and 'label'.
         """
-        self.data = read_csv(os.path.join(root_dir,csv_file))
-        self.root_dir = root_dir
-        self.class_index_map = class_index_map
         self.transform = transform
         # List of class names in order
         self.class_names = list(map(str, list(range(10)))) + list(ascii_lowercase)
+
+        if preprocessed_data is not None:
+            # Case: Dataset is already preprocessed
+            self.data = preprocessed_data
+            self.preloaded = True
+        else:
+            # Case: Load raw images from CSV and root_dir
+            self.data = read_csv(os.path.join(root_dir, csv_file))
+            self.root_dir = root_dir
+            self.class_index_map = class_index_map
+            self.preloaded = False
 
     def __len__(self):
         """
@@ -40,7 +50,10 @@ class SignLangDataset(Dataset):
         if torch.is_tensor(idx):
             idx = idx.tolist()
 
-        # Read the image and labels
+        if self.preloaded:
+            return self.data[idx]  # already {'image': ..., 'label': ...}
+        
+        # Otherwise, read and process raw image from file
         image_path = os.path.join(self.root_dir, self.data[idx][1])
         image = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
         # Shape of the image should be H,W,C where C=1

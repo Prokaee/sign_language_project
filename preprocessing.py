@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 from tqdm import tqdm # Progress bar for preprocessing
-
+from dataset import SignLangDataset
 
 def preprocess_image(image, border_size=10):
     if image.ndim == 3 and 1 in image.shape:
@@ -52,4 +52,4 @@ def preprocess_dataset(dataset):
         preprocessed_image = preprocess_image(image)
         preprocessed_data.append({'image': preprocessed_image, 'label': label})
     
-    return preprocessed_data
+    return SignLangDataset(preprocessed_data=preprocessed_data)
