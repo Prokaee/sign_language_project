@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 from tqdm import tqdm # Progress bar for preprocessing
 from dataset import SignLangDataset
+from dimensionality_reduction import flatten_images
 
 def preprocess_image(image, border_size=10):
     if image.ndim == 3 and 1 in image.shape:
@@ -53,3 +54,11 @@ def preprocess_dataset(dataset):
         preprocessed_data.append({'image': preprocessed_image, 'label': label})
     
     return SignLangDataset(preprocessed_data=preprocessed_data)
+
+
+# preprocess the data, and save it in a npz-file
+dataset = SignLangDataset(csv_file="labels.csv", root_dir="sign_lang_train")
+preprocessed_dataset = preprocess_dataset(dataset)
+
+X, y = flatten_images(preprocessed_dataset)
+np.savez_compressed("preprocessed_data.npz", X=X, y=y)
