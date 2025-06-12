@@ -1,6 +1,8 @@
 import numpy as np
 from dimensionality_reduction import apply_pca
 from sklearn.model_selection import train_test_split
+from dimensionality_reduction import flatten_images
+from dataset import SignLangDataset
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report
@@ -10,6 +12,9 @@ print("loading the preprocessed data...")
 preprocessed_dataset = np.load("preprocessed_data.npz")
 X = preprocessed_dataset["X"] # images (flattened)
 y = preprocessed_dataset["y"] # labels
+
+#preprocessed_dataset = SignLangDataset(csv_file="labels.csv", root_dir="sign_lang_train")
+#X, y = flatten_images(preprocessed_dataset)
 
 # apply PCA
 print("applying pca...")

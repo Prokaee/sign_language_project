@@ -60,7 +60,7 @@ class SignCNN(nn.Module):
     def __init__(self, num_classes=NUM_CLASSES):
         super(SignCNN, self).__init__()
         self.conv1 = nn.Conv2d(1, 32, 3, padding=1)
-        self.conv2 = nn.Conv2d(32, 64, 3, padding=1)
+        self.conv2 = nn.Conv2d(32, 64, 3, padding=1) # wecan change 3. parameter, basicly gridsize of convolution
         pool_size = IMAGE_SIZE[0] // 4
         feature_dim = 64 * pool_size * pool_size
         self.fc1   = nn.Linear(feature_dim, 128)
@@ -75,31 +75,32 @@ class SignCNN(nn.Module):
         x = F.relu(self.fc1(x))
         return self.fc2(x)
 
-# --- Zusammenfassung ---
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-model = SignCNN().to(device)
-summary(model, input_size=(1, *IMAGE_SIZE), device=str(device))
+if __name__ == "__main__":
+    # --- Zusammenfassung ---
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    model = SignCNN().to(device)
+    summary(model, input_size=(1, *IMAGE_SIZE), device=str(device))
 
-# --- Training ---
-optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE)
-criterion = nn.CrossEntropyLoss()
+    # --- Training ---
+    optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE)
+    criterion = nn.CrossEntropyLoss()
 
-for epoch in range(1, NUM_EPOCHS + 1):
-    model.train()
-    total_loss = 0.0
-    for batch in train_loader:
-        imgs = batch['image'].to(device).float() / 255.0
-        labels = batch['label'].to(device)
-        optimizer.zero_grad()
-        outputs = model(imgs)
-        loss = criterion(outputs, labels)
-        loss.backward()
-        optimizer.step()
-        total_loss += loss.item()
+    for epoch in range(1, NUM_EPOCHS + 1):
+        model.train()
+        total_loss = 0.0
+        for batch in train_loader:
+            imgs = batch['image'].to(device).float() / 255.0
+            labels = batch['label'].to(device)
+            optimizer.zero_grad()
+            outputs = model(imgs)
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+            total_loss += loss.item()
 
-    avg_loss = total_loss / len(train_loader)
-    print(f"Epoch {epoch}/{NUM_EPOCHS} - Loss: {avg_loss:.4f}")
+        avg_loss = total_loss / len(train_loader)
+        print(f"Epoch {epoch}/{NUM_EPOCHS} - Loss: {avg_loss:.4f}")
 
-# --- Speichern ---
-os.makedirs('models', exist_ok=True)
-torch.save(model.state_dict(), 'models/sign_cnn.pth')
+    # --- Speichern ---
+    os.makedirs('models', exist_ok=True)
+    torch.save(model.state_dict(), 'models/sign_cnn.pth')

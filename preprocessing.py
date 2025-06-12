@@ -56,9 +56,10 @@ def preprocess_dataset(dataset):
     return SignLangDataset(preprocessed_data=preprocessed_data)
 
 
-# preprocess the data, and save it in a npz-file
-dataset = SignLangDataset(csv_file="labels.csv", root_dir="sign_lang_train")
-preprocessed_dataset = preprocess_dataset(dataset)
+if __name__ == "__main__":
+    # preprocess the data, and save it in a npz-file
+    dataset = SignLangDataset(csv_file="labels.csv", root_dir="sign_lang_train")
+    preprocessed_dataset = preprocess_dataset(dataset)
 
-X, y = flatten_images(preprocessed_dataset)
-np.savez_compressed("preprocessed_data.npz", X=X, y=y)
+    X, y = flatten_images(preprocessed_dataset)
+    np.savez_compressed("preprocessed_data.npz", X=X, y=y)
