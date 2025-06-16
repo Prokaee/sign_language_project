@@ -55,6 +55,46 @@ class ImagePreprocessor(BaseEstimator, TransformerMixin):
         return np.array([self.preprocess_image(x) for x in tqdm(X, desc="Preprocessing images")])
 
 
+class ImageFlattener(BaseEstimator, TransformerMixin):
+    def fit(self, X, y=None):
+        return self
+
+    def transform(self, X, y=None):
+        # X shape: (n_samples, 1, 128, 128)
+        return X.reshape((X.shape[0], -1))
+
+
+
+def load_raw_data(
+    csv_file="labels.csv", 
+    root_dir="sign_lang_train", 
+    save_path="raw_data.npz",
+    save=False
+):
+    if os.path.exists(save_path):
+        print(f"Found '{save_path}'. Loading raw data...")
+        npz = np.load(save_path)
+        X = npz["X"]
+        y = npz["y"]
+        return X, y
+    
+    # else: load the images
+    print("raw_data file not found. Loading the data...")
+
+    dataset = SignLangDataset(csv_file=csv_file, root_dir=root_dir)
+    X = []
+    y = []
+    for sample in tqdm(dataset, desc="Loading images and labels"):
+        X.append(sample["image"])
+        y.append(sample["label"])
+
+    if save:
+        print(f"Saving data to '{save_path}'...")
+        np.savez_compressed(save_path, X=X, y=y)
+    
+    print("Done.")
+    return X, y
+    
 
 def load_or_preprocess_data(
     csv_file="labels.csv", 
