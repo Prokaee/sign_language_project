@@ -2,3 +2,4 @@ __pycache__
 models
 sign_lang_train
 preprocessed_data.npz
+raw_data.npz
