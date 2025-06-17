@@ -2,4 +2,6 @@ __pycache__
 models
 sign_lang_train
 preprocessed_data.npz
+.venv
+cnn.ipynb
 raw_data.npz

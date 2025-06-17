@@ -52,3 +52,5 @@ with torch.no_grad():
 
 accuracy = correct / total * 100
 print(f"Validation Accuracy: {accuracy:.2f}%")
+
+# Welche sachen werden fehlerhaft Klassifiziert ggf zusammenhänge

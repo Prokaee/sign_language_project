@@ -60,7 +60,7 @@ class SignCNN(nn.Module):
     def __init__(self, num_classes=NUM_CLASSES):
         super(SignCNN, self).__init__()
         self.conv1 = nn.Conv2d(1, 32, 3, padding=1)
-        self.conv2 = nn.Conv2d(32, 64, 3, padding=1) # wecan change 3. parameter, basicly gridsize of convolution
+        self.conv2 = nn.Conv2d(32, 64, 3, padding=1) # we can change 3. parameter, basicly gridsize of convolution
         pool_size = IMAGE_SIZE[0] // 4
         feature_dim = 64 * pool_size * pool_size
         self.fc1   = nn.Linear(feature_dim, 128)
