@@ -99,7 +99,8 @@ def load_raw_data(
 def load_or_preprocess_data(
     csv_file="labels.csv", 
     root_dir="sign_lang_train", 
-    save_path="preprocessed_data.npz"
+    save_path="preprocessed_data.npz",
+    save=False
 ):
     if os.path.exists(save_path):
         print(f"Found '{save_path}'. Loading preprocessed data...")
@@ -122,8 +123,9 @@ def load_or_preprocess_data(
     preprocessor = ImagePreprocessor()
     X_processed = preprocessor.fit_transform(X)
 
-    print(f"Saving preprocessed data to '{save_path}'...")
-    np.savez_compressed(save_path, X=X_processed, y=y)
-    print("Done.")
+    if save:
+        print(f"Saving preprocessed data to '{save_path}'...")
+        np.savez_compressed(save_path, X=X_processed, y=y)
+        print("Done.")
 
     return X_processed, y
