@@ -4,3 +4,7 @@ sign_lang_train
 preprocessed_data.npz
 .venv
 raw_data.npz
+sign_cnn_model.pth
+sign_cnn_balanced_augmented.pth
+sign_cnn_balanced.pth
+deeper_sign_cnn_balanced_agumented.pth
